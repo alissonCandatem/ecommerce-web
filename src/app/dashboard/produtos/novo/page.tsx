@@ -25,28 +25,22 @@ export default function NovoProdutoPage() {
   }
 
   async function handleSalvar() {
-    if (!form.nome || !form.preco || !form.estoque || !form.categoria) {
-      toast.error('Preencha todos os campos obrigatórios');
-      return;
-    }
-
-    try {
-      setLoading(true);
-      await produtosService.criar({
-        nome: form.nome,
-        descricao: form.descricao,
-        preco: parseFloat(form.preco),
-        estoque: parseInt(form.estoque),
-        categoria: form.categoria,
-      });
-      toast.success('Produto cadastrado com sucesso!');
-      router.push('/dashboard/produtos');
-    } catch {
-      toast.error('Erro ao cadastrar produto');
-    } finally {
-      setLoading(false);
-    }
+  if (!form.nome || !form.preco || !form.estoque || !form.categoria) {
+    toast.error('Preencha todos os campos obrigatórios');
+    return;
   }
+
+  setLoading(true);
+  await produtosService.criar({
+    nome: form.nome,
+    descricao: form.descricao,
+    preco: parseFloat(form.preco),
+    estoque: parseInt(form.estoque),
+    categoria: form.categoria,
+  });
+  setLoading(false);
+  router.push('/dashboard/produtos');
+}
 
   return (
     <div className="space-y-6 max-w-2xl">

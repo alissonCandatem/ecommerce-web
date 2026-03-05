@@ -5,7 +5,6 @@ import { pedidosService } from '@/services/pedido.service';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { ShoppingCart, Minus, Plus, Trash2 } from 'lucide-react';
-import { toast } from 'sonner';
 import { useState } from 'react';
 
 export function Carrinho() {
@@ -13,24 +12,20 @@ export function Carrinho() {
   const [loading, setLoading] = useState(false);
 
   async function handleFinalizar() {
-    try {
-      setLoading(true);
-      await pedidosService.criar(
-        itens.map((item: CarrinhoItem) => ({
-          produtoId: item.produto.id,
-          nomeProduto: item.produto.nome,
-          precoUnitario: item.produto.preco,
-          quantidade: item.quantidade,
-        }))
-      );
-      limpar();
-      toast.success('Pedido realizado com sucesso!');
-    } catch {
-      toast.error('Erro ao finalizar pedido');
-    } finally {
-      setLoading(false);
-    }
-  }
+  setLoading(true);
+
+  await pedidosService.criar(
+    itens.map((item: CarrinhoItem) => ({
+      produtoId: item.produto.id,
+      nomeProduto: item.produto.nome,
+      precoUnitario: item.produto.preco,
+      quantidade: item.quantidade,
+    }))
+  );
+
+  limpar();
+  setLoading(false);
+}
 
   return (
     <Sheet>

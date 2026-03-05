@@ -1,4 +1,4 @@
-import api from '@/lib/api';
+import { criarRepository } from '@/lib/api';
 import { Pedido } from '@/types';
 
 interface CriarPedidoItem {
@@ -8,18 +8,20 @@ interface CriarPedidoItem {
   quantidade: number;
 }
 
+const _repository = criarRepository('Pedido');
+
 export const pedidosService = {
   async listar(): Promise<Pedido[]> {
-    const { data } = await api.get<Pedido[]>('/api/pedidos');
+    const { data } = await _repository.get<Pedido[]>('/api/pedidos');
     return data;
   },
 
   async obterPorId(id: string): Promise<Pedido> {
-    const { data } = await api.get<Pedido>(`/api/pedidos/${id}`);
+    const { data } = await _repository.get<Pedido>(`/api/pedidos/${id}`);
     return data;
   },
 
   async criar(itens: CriarPedidoItem[]): Promise<void> {
-    await api.post('/api/pedidos', { itens });
+    await _repository.post('/api/pedidos', { itens });
   },
 };
