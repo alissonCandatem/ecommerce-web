@@ -4,6 +4,70 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.dark body {
+  color: #e5e7eb;
+}
+
+.dark h1, .dark h2, .dark h3 {
+  color: #f9fafb;
+}
+
+.dark p {
+  color: #d1d5db;
+}
+
+.dark .text-gray-500 {
+  color: #9ca3af !important;
+}
+
+.dark .text-gray-600 {
+  color: #d1d5db !important;
+}
+
+.dark .bg-white {
+  background-color: #1f2937 !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: #111827 !important;
+}
+
+.dark .bg-gray-100 {
+  background-color: #374151 !important;
+}
+
+.dark .border {
+  border-color: #374151 !important;
+}
+
+.dark .border-b {
+  border-color: #374151 !important;
+}
+
+.dark [class*="card"] {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #e5e7eb;
+}
+
+.dark table {
+  color: #e5e7eb !important;
+}
+
+.dark td, .dark th {
+  color: #e5e7eb !important;
+  border-color: #374151 !important;
+}
+
+.dark pre, .dark code {
+  color: #e5e7eb !important;
+  background-color: #1f2937 !important;
+}
+
+.dark badge, .dark [class*="badge"] {
+  color: #e5e7eb !important;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
